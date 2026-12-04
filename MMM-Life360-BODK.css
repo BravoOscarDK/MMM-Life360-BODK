@@ -3,8 +3,9 @@
 .MMM-Life360-BODK .life360-bodk .dimmed { color: #ccc; }
 .MMM-Life360-BODK .life360-member { padding: var(--life360-gap) 0; border-bottom: 1px solid #333; overflow-wrap: anywhere; }
 .MMM-Life360-BODK .life360-member:last-child { border-bottom: 0; }
-.MMM-Life360-BODK .life360-name { font-weight: 600; }
-.MMM-Life360-BODK .life360-location { margin: 3px 0; }
+.MMM-Life360-BODK .life360-member-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.MMM-Life360-BODK .life360-name { font-weight: 600; min-width: 0; text-align: left; }
+.MMM-Life360-BODK .life360-location { margin-left: auto; min-width: 0; text-align: right; }
 .MMM-Life360-BODK .life360-warning { color: var(--life360-warning); }
 .MMM-Life360-BODK .life360-map { width: 100%; margin-bottom: var(--life360-gap); background: #222; color: #111; }
 .MMM-Life360-BODK .life360-compact { --life360-gap: 4px; }

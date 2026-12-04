@@ -73,14 +73,15 @@ Module.register("MMM-Life360-BODK", {
     }
     for (const member of visible) {
       const row = add(root, "", "life360-member");
-      add(row, member.name || this.t("unknown"), "life360-name bright");
-      if (c.showCircle) add(row, member.circles.map(circle => circle.name).filter(Boolean).join(" · "), "life360-circle dimmed xsmall");
+      const heading = add(row, "", "life360-member-heading");
+      add(heading, member.name || this.t("unknown"), "life360-name bright");
       if (c.showLocation) {
         const located = member.latitude !== null && member.longitude !== null;
         const place = !member.sharing ? this.t("sharingOff") : member.place ||
           (c.showAddress && member.address) || this.t(located ? "away" : "noLocation");
-        add(row, place, "life360-location small");
+        add(heading, place, "life360-location small");
       }
+      if (c.showCircle) add(row, member.circles.map(circle => circle.name).filter(Boolean).join(" · "), "life360-circle dimmed xsmall");
       const meta = [];
       if (c.showBattery && member.battery !== null) meta.push(`${this.t("battery")}: ${Math.round(member.battery)}%${member.charging ? ` · ${this.t("charging")}` : ""}`);
       if (c.showDriving && member.driving) meta.push(this.t("driving"));

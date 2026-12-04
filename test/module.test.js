@@ -153,6 +153,25 @@ test("list renders upstream places, hides addresses when configured and retains 
   assert.match(app.getDom().text(), /Alex Example/); assert.match(app.getDom().text(), /Life360 unavailable/);
   app.config.language = "da"; assert.match(app.getDom().text(), /Life360 er utilgængelig/);
 });
+test("member name and optional location share a heading above circle details in both layouts", () => {
+  const { app } = frontend();
+  app.reading = { members: [normalize(member, circle)], updated: Date.now(), error: null };
+  for (const layout of ["default", "compact"]) {
+    app.config.layout = layout;
+    app.config.showLocation = true;
+    const row = app.getDom().children[0];
+    const heading = row.children[0];
+    assert.equal(heading.className, "life360-member-heading");
+    assert.equal(heading.children[0].text(), "Alex Example");
+    assert.equal(heading.children[1].text(), "Home");
+    assert.match(row.children[1].className, /life360-circle/);
+    app.config.showLocation = false;
+    const nameOnly = app.getDom().children[0].children[0];
+    assert.equal(nameOnly.children.length, 1);
+    assert.equal(nameOnly.children[0].text(), "Alex Example");
+  }
+});
+
 test("frontend ignores other instances and cleans timers on suspension/resume", () => {
   const { app, messages, timers } = frontend();
   app.configure(); assert.equal(timers.size, 1);

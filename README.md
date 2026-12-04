@@ -10,7 +10,7 @@ Inspired by [maxbethge/MMM-Life360](https://github.com/maxbethge/MMM-Life360). T
 
 ### Preview
 
-Default list layout with brighter text and no divider below the module heading, using fictional members, places and battery readings. The optional map is disabled. English is the default language.
+Default list layout with each member's name on the left and location on the right of the same row, using fictional members, places and battery readings. The optional map is disabled. English is the default language.
 
 ![Life360 example with fictional data](docs/images/example.png)
 
@@ -124,6 +124,8 @@ To restrict circles, inspect the authenticated `/v3/circles` response in the sam
 See [config.example.js](config.example.js). Standard MagicMirror² `header`, `position` and `classes` options work. Custom header text remains unchanged.
 
 ### Display and privacy
+
+In both default and compact layouts, each member's name is left-aligned and their place, address or location status is right-aligned on the same row. Long text wraps within its column. Circle names, battery information and last-seen details appear below this row. Set `showLocation: false` to display only the name in the row.
 
 Use only information shared with your account. Location sharing off suppresses location, battery and driving data for that circle. Missing locations are shown as unavailable; timestamps are not replaced by the poll time. An error preserves the previous successful data with a visible warning. Stale data receives a warning even when last-seen text is hidden.
 
