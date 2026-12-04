@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Fictional documentation fixture. No Life360 requests; map tiles load from OpenStreetMap. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MMM-Life360-BODK map preview</title>
+  <link rel="stylesheet" href="../node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="../MMM-Life360-BODK.css">
+  <style>
+    body { margin: 0; background: #000; color: #aaa; font-family: "Roboto", "Segoe UI", sans-serif; font-size: 20px; line-height: 1.5; font-weight: 300; }
+    main { margin: 40px; max-width: calc(100% - 80px); }
+    h1 { font-size: 15px; font-weight: 400; letter-spacing: 1px; color: #888; margin: 0 0 24px; padding-bottom: 10px; }
+    .small { font-size: 15px; } .xsmall { font-size: 13px; }
+    .dimmed { color: #666; } .bright { color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="MMM-Life360-BODK"><h1 class="module-header">Life360</h1><div id="display"></div></main>
+  <script>let definition; const Module = { register(name, value) { definition = value; } };</script>
+  <script src="../node_modules/leaflet/dist/leaflet.js"></script>
+  <script src="../translations.js"></script>
+  <script src="../MMM-Life360-BODK.js"></script>
+  <script>
+    definition.config = { ...definition.defaults, showMap: true };
+    definition.reading = { updated: Date.now(), members: [
+      { name: "Alex", circles: [{ name: "Example family" }], sharing: true, latitude: 55.6761, longitude: 12.5683, place: "Home", battery: 82, charging: false, driving: false, timestamp: Date.now() - 120000 },
+      { name: "Jamie", circles: [{ name: "Example family" }], sharing: true, latitude: 55.6837, longitude: 12.5711, place: "Away", battery: 56, charging: false, driving: true, timestamp: Date.now() - 60000 }
+    ] };
+    document.getElementById("display").append(definition.getDom());
+    document.body.dataset.rendered = "true";
+  </script>
+</body>
+</html>

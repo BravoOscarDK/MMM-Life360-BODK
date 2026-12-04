@@ -16,6 +16,18 @@ Default list layout with each member's name on the left and location on the righ
 
 The [browser preview](docs/preview.html) uses fictional data only; it does not validate external services or hardware.
 
+With `showMap: true`, the optional map appears above the same member list. This example uses fictional members and demonstration coordinates in Copenhagen, with OpenStreetMap attribution visible.
+
+![Life360 example with the optional map enabled and fictional member data](docs/images/example-map.png)
+
+Open the [map browser preview](docs/preview-map.html) after `npm install` to view this example. It uses the module's actual map renderer and loads OpenStreetMap tiles over the internet; it makes no Life360 requests. Enable the map in your module configuration with:
+
+```js
+showMap: true,
+mapHeight: "260px",
+mapZoom: 13,
+```
+
 ## Requirements
 
 - A working MagicMirror² installation and a Node.js version supported by that installation, at least Node.js 22.
