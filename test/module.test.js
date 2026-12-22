@@ -131,6 +131,7 @@ function frontend(leaflet) {
     setTimeout: fn => { timers.set(++nextTimer, fn); return nextTimer; }, clearTimeout: id => timers.delete(id) };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../MMM-Life360-BODK.js"), "utf8"), context);
   const messages = [], app = Object.assign({}, definition, { config: { ...definition.defaults },
+    file: name => "modules/MMM-Life360-BODK/" + name,
     identifier: "instance-a", sendSocketNotification: (type, payload) => messages.push({ type, payload }), updateDom() {} });
   app.start(); return { app, messages, timers };
 }
@@ -141,6 +142,9 @@ test("frontend English default ignores global language and disabled map loads no
   assert.match(app.getDom().text(), /Loading Life360/);
   app.config.language = "da-DK"; assert.match(app.getDom().text(), /Indlæser Life360/);
   app.config.showMap = true; assert.equal(app.getScripts().length, 2); assert.equal(app.getStyles().length, 2);
+  assert.equal(app.getScripts()[0], "modules/MMM-Life360-BODK/translations.js");
+  assert.equal(app.getScripts()[1], app.file("node_modules/leaflet/dist/leaflet.js"));
+  assert.equal(app.getStyles()[1], app.file("node_modules/leaflet/dist/leaflet.css"));
 });
 test("list renders upstream places, hides addresses when configured and retains data on errors", () => {
   const { app } = frontend();

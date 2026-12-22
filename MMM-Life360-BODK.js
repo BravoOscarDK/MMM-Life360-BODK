@@ -10,10 +10,10 @@ Module.register("MMM-Life360-BODK", {
     showDriving: true, showLastSeen: true, showLastUpdate: false, staleAfter: 900000
   },
   getStyles() {
-    return ["MMM-Life360-BODK.css", ...(this.config.showMap ? ["node_modules/leaflet/dist/leaflet.css"] : [])];
+    return ["MMM-Life360-BODK.css", ...(this.config.showMap ? [this.file("node_modules/leaflet/dist/leaflet.css")] : [])];
   },
   getScripts() {
-    return ["translations.js", ...(this.config.showMap ? ["node_modules/leaflet/dist/leaflet.js"] : [])];
+    return [this.file("translations.js"), ...(this.config.showMap ? [this.file("node_modules/leaflet/dist/leaflet.js")] : [])];
   },
   start() { this.reading = { members: [], updated: null, error: null }; this.paused = false; },
   notificationReceived(notification) {
